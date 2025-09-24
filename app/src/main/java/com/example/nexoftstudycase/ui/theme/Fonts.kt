@@ -6,6 +6,8 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.example.nexoftstudycase.R
 
+
+
 val MulishFontFamily = FontFamily(
     Font(R.font.mulish_regular, FontWeight.Normal),
     Font(R.font.mulish_italic, FontWeight.Normal, FontStyle.Italic),
