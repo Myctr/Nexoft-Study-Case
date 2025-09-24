@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<font-family xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- ExtraLight -->
+    <font
+        app:fontStyle="normal"
+        app:fontWeight="200"
+        app:font="@font/mulish_extra_light" />
+    <font
+        app:fontStyle="italic"
+        app:fontWeight="200"
+        app:font="@font/mulish_extra_light_italic" />
+
+    <!-- Light -->
+    <font
+        app:fontStyle="normal"
+        app:fontWeight="300"
+        app:font="@font/mulish_light" />
+    <font
+        app:fontStyle="italic"
+        app:fontWeight="300"
+        app:font="@font/mulish_light_italic" />
+
+    <!-- Regular (Normal) -->
+    <font
+        app:fontStyle="normal"
+        app:fontWeight="400"
+        app:font="@font/mulish_regular" />
+    <!-- Italic (Genellikle Regular'ın italik halidir) -->
+    <font
+        app:fontStyle="italic"
+        app:fontWeight="400"
+        app:font="@font/mulish_italic" /> <!-- veya mulish_regular_italic -->
+
+    <!-- Medium -->
+    <font
+        app:fontStyle="normal"
+        app:fontWeight="500"
+        app:font="@font/mulish_medium" />
+    <font
+        app:fontStyle="italic"
+        app:fontWeight="500"
+        app:font="@font/mulish_medium_italic" />
+
+    <!-- SemiBold -->
+    <font
+        app:fontStyle="normal"
+        app:fontWeight="600"
+        app:font="@font/mulish_semi_bold" />
+    <font
+        app:fontStyle="italic"
+        app:fontWeight="600"
+        app:font="@font/mulish_semi_bold_italic" />
+
+    <!-- Bold -->
+    <font
+        app:fontStyle="normal"
+        app:fontWeight="700"
+        app:font="@font/mulish_bold" />
+    <font
+        app:fontStyle="italic"
+        app:fontWeight="700"
+        app:font="@font/mulish_bold_italic" />
+
+    <!-- ExtraBold -->
+    <font
+        app:fontStyle="normal"
+        app:fontWeight="800"
+        app:font="@font/mulish_extra_bold" />
+    <font
+        app:fontStyle="italic"
+        app:fontWeight="800"
+        app:font="@font/mulish_extra_bold_italic" />
+
+    <!-- Black -->
+    <font
+        app:fontStyle="normal"
+        app:fontWeight="900"
+        app:font="@font/mulish_black" />
+    <font
+        app:fontStyle="italic"
+        app:fontWeight="900"
+        app:font="@font/mulish_black_italic" />
+
+</font-family>
