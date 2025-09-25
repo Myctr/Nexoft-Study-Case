@@ -30,10 +30,12 @@ import com.example.nexoftstudycase.ui.components.modals.NewContactModal
 import kotlinx.coroutines.delay
 
 
-@SuppressLint("ConfigurationScreenWidthHeight")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ContactsScreen(viewModel: ContactsViewModel = hiltViewModel(), onDone: () -> Unit) {
+fun ContactsScreen(
+    viewModel: ContactsViewModel = hiltViewModel(),
+    onDone: () -> Unit
+) {
     var searchQuery by remember { mutableStateOf("") }
     var selectedContact: User? by remember { mutableStateOf(null) }
 
@@ -41,13 +43,12 @@ fun ContactsScreen(viewModel: ContactsViewModel = hiltViewModel(), onDone: () ->
     val successAction by viewModel.successAction.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val errorMessage by viewModel.errorMessage.collectAsState()
-    var snackbarMessage by remember { mutableStateOf<String?>(null) }
 
+    var toastMessage by remember { mutableStateOf<String?>(null) }
     var isAddContactSheetOpen by remember { mutableStateOf(false) }
     var isContactDetailSheetOpen by remember { mutableStateOf(false) }
     var isEditContactSheetOpen by remember { mutableStateOf(false) }
     var isDeleteContactSheetOpen by remember { mutableStateOf(false) }
-
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
@@ -57,41 +58,6 @@ fun ContactsScreen(viewModel: ContactsViewModel = hiltViewModel(), onDone: () ->
     val smallSheetHeight = screenHeight * 0.25f
     val userIsUpdated = stringResource(R.string.user_is_updated)
     val userIsDeleted = stringResource(R.string.user_is_deleted)
-
-
-    fun saveContact(firstName: String, lastName: String, phoneNumber: String) {
-        viewModel.createNew(firstName, lastName, phoneNumber)
-    }
-
-    fun editContact(user: User) {
-        if (user.id !== null) {
-            viewModel.updateUser(user)
-        }
-
-    }
-
-    fun deleteContact(user: User?) {
-        if (user?.id !== null) {
-            viewModel.deleteUser(user.id)
-        }
-    }
-    fun contactOnPress(user: User) {
-        selectedContact = user
-        isContactDetailSheetOpen = true
-    }
-    fun createNewContactOnPress() {
-        isAddContactSheetOpen = true
-    }
-    fun editContactOnPress() {
-        isContactDetailSheetOpen = false
-        isEditContactSheetOpen = true
-    }
-    fun deleteContactOnPress() {
-        isContactDetailSheetOpen = false
-        isDeleteContactSheetOpen = true
-    }
-
-
 
     LaunchedEffect(Unit) {
         viewModel.getAll()
@@ -107,22 +73,22 @@ fun ContactsScreen(viewModel: ContactsViewModel = hiltViewModel(), onDone: () ->
             SuccessActions.EDIT -> {
                 isEditContactSheetOpen = false
                 viewModel.setSuccess(SuccessActions.NONE)
-                snackbarMessage = userIsUpdated
+                toastMessage = userIsUpdated
             }
 
             SuccessActions.DELETE -> {
                 isDeleteContactSheetOpen = false
                 viewModel.setSuccess(SuccessActions.NONE)
-                snackbarMessage = userIsDeleted
+                toastMessage = userIsDeleted
             }
 
             else -> {}
         }
     }
-    LaunchedEffect(snackbarMessage) {
-        if (snackbarMessage != null) {
+    LaunchedEffect(toastMessage) {
+        if (toastMessage != null) {
             delay(5000)
-            snackbarMessage = null
+            toastMessage = null
         }
     }
     Box(
@@ -135,22 +101,24 @@ fun ContactsScreen(viewModel: ContactsViewModel = hiltViewModel(), onDone: () ->
                 .fillMaxSize()
                 .padding(16.dp)
         ) {
-            ContactsHeader { createNewContactOnPress() }
+            ContactsHeader { isAddContactSheetOpen = true }
             SearchInput(
                 searchQuery = searchQuery,
                 onSearchQueryChange = { newQuery -> searchQuery = newQuery }
             )
-
             if (users.isNotEmpty()) {
-                GroupedContactList(searchQuery, users, ::contactOnPress)
+                GroupedContactList(
+                    searchQuery, users,
+                    contactOnPress = { user ->
+                        selectedContact = user
+                        isContactDetailSheetOpen = true
+                    })
             }
-
             if (!isLoading && users.isEmpty()) {
                 NoContacts { isAddContactSheetOpen = true }
             }
         }
-
-        snackbarMessage?.let {
+        toastMessage?.let {
             CustomToast(
                 message = it,
                 modifier = Modifier
@@ -158,7 +126,6 @@ fun ContactsScreen(viewModel: ContactsViewModel = hiltViewModel(), onDone: () ->
                     .padding(bottom = 32.dp)
             )
         }
-
         if (isContactDetailSheetOpen) {
             ModalBase(
                 sheetState = sheetState,
@@ -170,10 +137,12 @@ fun ContactsScreen(viewModel: ContactsViewModel = hiltViewModel(), onDone: () ->
                     ContactDetailModal(
                         user = selectedContact,
                         editContactOnPress = {
-                            editContactOnPress()
+                            isContactDetailSheetOpen = false
+                            isEditContactSheetOpen = true
                         },
                         deleteContactOnPress = {
-                            deleteContactOnPress()
+                            isContactDetailSheetOpen = false
+                            isDeleteContactSheetOpen = true
                         }
                     )
                 }
@@ -190,7 +159,15 @@ fun ContactsScreen(viewModel: ContactsViewModel = hiltViewModel(), onDone: () ->
                 content = {
                     NewContactModal(
                         onBack = { isAddContactSheetOpen = false },
-                        onDone = ::saveContact
+                        onDone = { firstName,
+                                   lastName,
+                                   phoneNumber ->
+                            viewModel.createNew(
+                                firstName,
+                                lastName,
+                                phoneNumber
+                            )
+                        }
                     )
                 }
 
@@ -208,7 +185,11 @@ fun ContactsScreen(viewModel: ContactsViewModel = hiltViewModel(), onDone: () ->
                         EditContactModal(
                             onBack = { isEditContactSheetOpen = false },
                             user = it,
-                            onDone = ::editContact,
+                            onDone = { user ->
+                                if (user.id != null) {
+                                    viewModel.updateUser(user)
+                                }
+                            },
                         )
                     }
                 }
@@ -229,7 +210,9 @@ fun ContactsScreen(viewModel: ContactsViewModel = hiltViewModel(), onDone: () ->
                             isDeleteContactSheetOpen = false
                         },
                         onYesClick = {
-                            deleteContact(selectedContact)
+                            selectedContact?.id?.let { it ->
+                                viewModel.deleteUser(it)
+                            }
                         }
                     )
                 }
@@ -243,6 +226,6 @@ fun ContactsScreen(viewModel: ContactsViewModel = hiltViewModel(), onDone: () ->
 
 @Preview
 @Composable
-private fun ContactScreenPreview(modifier: Modifier = Modifier) {
+private fun ContactScreenPreview() {
     ContactsScreen(onDone = {})
 }
