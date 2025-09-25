@@ -1,4 +1,4 @@
-package com.example.nexoftstudycase.components
+package com.example.nexoftstudycase.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -38,7 +38,7 @@ fun ContactsHeader (){
                 .background(
                     color = AppColors.BluePrimary,
                     shape = CircleShape,
-                ).size(24.dp)
+                ).size(24.dp),
         ) {
             Icon(
                 Icons.Filled.Add,

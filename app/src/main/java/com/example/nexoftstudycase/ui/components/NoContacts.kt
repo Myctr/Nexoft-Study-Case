@@ -1,4 +1,4 @@
-package com.example.nexoftstudycase.components
+package com.example.nexoftstudycase.ui.components
 
 import androidx.compose.foundation.Image
 
