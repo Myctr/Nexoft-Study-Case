@@ -20,71 +20,91 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.toLowerCase
 import androidx.compose.ui.unit.dp
 import com.example.nexoftstudycase.R
 import com.example.nexoftstudycase.ui.theme.AppColors
 import com.example.nexoftstudycase.ui.theme.AppTextStyles
 
 @Composable
-fun GroupedContactList (users: List<User>) {
-    val groupedUsers = users.groupBy { it.firstName.firstOrNull()?.uppercaseChar() ?: '#' }
+fun GroupedContactList(searchQuery: String, users: List<User>) {
+    val groupedUsers = users.filter { user ->
+        (user.firstName + ' ' + user.lastName + user.phoneNumber).lowercase()
+            .contains(searchQuery.lowercase())
+    }
+        .groupBy { it.firstName.firstOrNull()?.uppercaseChar() ?: '#' }
         .toSortedMap()
 
-    LazyColumn (
-        modifier = Modifier.fillMaxWidth()
+    if(groupedUsers.isEmpty() && searchQuery.isNotEmpty()){
+        NoResults()
+    }
 
-    ) {
-        groupedUsers.forEach { (initial, usersInGroup) ->
-            item {
-                Text(
-                    text = initial.toString(),
-                    Modifier.fillMaxWidth()
-                        .padding(top=16.dp)
-                        .background(color = Color.White,
-                            shape = RoundedCornerShape(
-                            topStart = 8.dp,
-                            topEnd = 8.dp,
-                            bottomEnd = 0.dp,
-                            bottomStart = 0.dp
+    if(groupedUsers.isNotEmpty()){
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            groupedUsers.forEach { (initial, usersInGroup) ->
+                item {
+                    Text(
+                        text = initial.toString(),
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(top = 16.dp)
+                            .background(
+                                color = Color.White,
+                                shape = RoundedCornerShape(
+                                    topStart = 8.dp,
+                                    topEnd = 8.dp,
+                                    bottomEnd = 0.dp,
+                                    bottomStart = 0.dp
+                                )
                             )
-                        )
-                        .padding(10.dp),
-                    style = AppTextStyles.TitleMediumSemiBold.copy(
-                        color = AppColors.Gray300
-                    ),
+                            .padding(10.dp),
+                        style = AppTextStyles.TitleMediumSemiBold.copy(
+                            color = AppColors.Gray300
+                        ),
 
-                )
-            }
-            items(usersInGroup) { user ->
-                Row(Modifier.fillMaxWidth()
-                    .background(color = Color.White,
-                    shape = RoundedCornerShape(
-                        topStart = 0.dp,
-                        topEnd = 0.dp,
-                        bottomEnd = 8.dp,
-                        bottomStart = 8.dp
-                    )
-                ).padding(vertical = 12.dp, horizontal = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Image(
-                        painter = painterResource(id = R.drawable.profile),
-                        contentDescription = "Profile picture",
-                        Modifier.width(40.dp).height(40.dp).padding(horizontal = 2.dp)
-                    )
-                    Column(Modifier.padding(horizontal = 6.dp)) {
-                        Text(
-                            text = "${user.firstName} ${user.lastName}",
-                            style = AppTextStyles.TitleMediumBold.copy(
-                                color = AppColors.Gray900
-                            )
                         )
-                        Text(
-                            text = user.phoneNumber,
-                            modifier = Modifier.padding(top=4.dp),
-                            style = AppTextStyles.BodyMedium.copy(
-                                color = AppColors.Gray500
+                }
+                items(usersInGroup) { user ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .background(
+                                color = Color.White,
+                                shape = RoundedCornerShape(
+                                    topStart = 0.dp,
+                                    topEnd = 0.dp,
+                                    bottomEnd = 8.dp,
+                                    bottomStart = 8.dp
+                                )
                             )
+                            .padding(vertical = 12.dp, horizontal = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.profile),
+                            contentDescription = "Profile picture",
+                            Modifier
+                                .width(40.dp)
+                                .height(40.dp)
+                                .padding(horizontal = 2.dp)
                         )
+                        Column(Modifier.padding(horizontal = 6.dp)) {
+                            Text(
+                                text = "${user.firstName} ${user.lastName}",
+                                style = AppTextStyles.TitleMediumBold.copy(
+                                    color = AppColors.Gray900
+                                )
+                            )
+                            Text(
+                                text = user.phoneNumber,
+                                modifier = Modifier.padding(top = 4.dp),
+                                style = AppTextStyles.BodyMedium.copy(
+                                    color = AppColors.Gray500
+                                )
+                            )
+                        }
                     }
                 }
             }
