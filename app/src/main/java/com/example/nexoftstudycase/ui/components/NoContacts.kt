@@ -3,6 +3,7 @@ package com.example.nexoftstudycase.ui.components
 import androidx.compose.foundation.Image
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 
@@ -50,7 +51,7 @@ fun NoContacts(createNewContact: () -> Unit) {
                     color = AppColors.BluePrimary
                 ),
                 modifier = Modifier
-                    .clickable { createNewContact }
+                    .clickable { createNewContact() }
                     .padding(vertical = 16.dp),
 
             )
