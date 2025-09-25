@@ -17,8 +17,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.nexoftstudycase.R
-import com.example.nexoftstudycase.ui.components.InfoInput
-import com.example.nexoftstudycase.ui.components.PhotoInput
+import com.example.nexoftstudycase.ui.components.inputs.InfoInput
+import com.example.nexoftstudycase.ui.components.inputs.PhotoInput
 import com.example.nexoftstudycase.ui.components.UpsertModalHeader
 
 @Composable

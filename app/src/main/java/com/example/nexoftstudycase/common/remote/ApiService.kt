@@ -1,35 +1,15 @@
-package com.example.nexoftstudycase.data.remote
+package com.example.nexoftstudycase.common.remote
 
-import com.example.nexoftstudycase.data.model.User
+import com.example.nexoftstudycase.common.model.EmptyDataResponse
+import com.example.nexoftstudycase.common.model.User
+import com.example.nexoftstudycase.common.model.UserResponse
+import com.example.nexoftstudycase.common.model.UsersResponse
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.PUT
 import retrofit2.http.Path
-
-data class UsersResponse(
-    val success: Boolean,
-    val messages: List<String>,
-    val data: UsersData,
-    val status: Int
-)
-data class UserResponse(
-    val success: Boolean,
-    val messages: List<String>,
-    val data:User,
-    val status: Int
-)
-data class EmptyDataResponse(
-    val success: Boolean,
-    val messages: List<String>,
-    val data:User,
-    val status: Int
-)
-
-data class UsersData(
-    val users: List<User>
-)
 
 interface ApiService {
     @GET("api/User/getAll")

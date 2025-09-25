@@ -1,4 +1,4 @@
-package com.example.nexoftstudycase.data.model
+package com.example.nexoftstudycase.common.model
 
 data class User(
     val id : String?,

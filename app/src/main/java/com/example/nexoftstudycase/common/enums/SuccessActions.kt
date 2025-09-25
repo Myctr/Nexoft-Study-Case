@@ -1,4 +1,4 @@
-package com.example.nexoftstudycase.data.model
+package com.example.nexoftstudycase.common.enums
 
 enum class SuccessActions {
     ADD,

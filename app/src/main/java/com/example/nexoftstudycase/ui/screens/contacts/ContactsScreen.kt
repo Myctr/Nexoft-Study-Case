@@ -12,16 +12,16 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.nexoftstudycase.ui.components.ContactsHeader
 import com.example.nexoftstudycase.ui.components.NoContacts
 import com.example.nexoftstudycase.ui.theme.AppColors
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.nexoftstudycase.R
-import com.example.nexoftstudycase.data.model.SuccessActions
-import com.example.nexoftstudycase.data.model.User
+import com.example.nexoftstudycase.common.enums.SuccessActions
+import com.example.nexoftstudycase.common.model.User
 import com.example.nexoftstudycase.ui.components.CustomToast
 import com.example.nexoftstudycase.ui.components.GroupedContactList
-import com.example.nexoftstudycase.ui.components.SearchInput
+import com.example.nexoftstudycase.ui.components.inputs.SearchInput
 import com.example.nexoftstudycase.ui.components.modals.ModalBase
 import com.example.nexoftstudycase.ui.components.modals.ContactDetailModal
 import com.example.nexoftstudycase.ui.components.modals.DeleteConfirmationModal
@@ -33,7 +33,7 @@ import kotlinx.coroutines.delay
 @SuppressLint("ConfigurationScreenWidthHeight")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ContactsScreen(viewModel: ContactsViewModel = viewModel(), onDone: () -> Unit) {
+fun ContactsScreen(viewModel: ContactsViewModel = hiltViewModel(), onDone: () -> Unit) {
     var searchQuery by remember { mutableStateOf("") }
     var selectedContact: User? by remember { mutableStateOf(null) }
 
@@ -75,22 +75,17 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel(), onDone: () -> Uni
             viewModel.deleteUser(user.id)
         }
     }
-
-
     fun contactOnPress(user: User) {
         selectedContact = user
         isContactDetailSheetOpen = true
     }
-
     fun createNewContactOnPress() {
         isAddContactSheetOpen = true
     }
-
     fun editContactOnPress() {
         isContactDetailSheetOpen = false
         isEditContactSheetOpen = true
     }
-
     fun deleteContactOnPress() {
         isContactDetailSheetOpen = false
         isDeleteContactSheetOpen = true

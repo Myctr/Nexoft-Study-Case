@@ -13,10 +13,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.nexoftstudycase.R
-import com.example.nexoftstudycase.data.model.User
+import com.example.nexoftstudycase.common.model.User
 import com.example.nexoftstudycase.ui.components.ContactDetailHeader
-import com.example.nexoftstudycase.ui.components.InfoInput
-import com.example.nexoftstudycase.ui.components.PhotoInput
+import com.example.nexoftstudycase.ui.components.inputs.InfoInput
+import com.example.nexoftstudycase.ui.components.inputs.PhotoInput
 
 @Composable
 fun ContactDetailModal(

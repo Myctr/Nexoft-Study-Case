@@ -1,6 +1,6 @@
 package com.example.nexoftstudycase.utils
 
-import com.example.nexoftstudycase.data.model.User
+import com.example.nexoftstudycase.common.model.User
 import java.util.SortedMap
 
 fun List<User>.groupByInitial(searchQuery: String): SortedMap<Char, List<User>> =

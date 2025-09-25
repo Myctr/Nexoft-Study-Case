@@ -1,4 +1,4 @@
-package com.example.nexoftstudycase.ui.components
+package com.example.nexoftstudycase.ui.components.inputs
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
