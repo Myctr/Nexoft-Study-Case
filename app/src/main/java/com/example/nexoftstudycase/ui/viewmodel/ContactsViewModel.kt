@@ -38,7 +38,13 @@ class ContactsViewModel : ViewModel() {
         setLoading(true)
         viewModelScope.launch {
             try {
-                val user = User(firstName = firstName, lastName = lastName, phoneNumber = phoneNumber, profileImageUrl = "")
+                val user = User(
+                    id = null,
+                    firstName = firstName,
+                    lastName = lastName,
+                    phoneNumber = phoneNumber,
+                    profileImageUrl = ""
+                )
                 val response = RetrofitInstance.api.createNew(user)
                 Log.d("createNew", "Kullanıcı oluşturuldu: $response")
                 if(response.success){
