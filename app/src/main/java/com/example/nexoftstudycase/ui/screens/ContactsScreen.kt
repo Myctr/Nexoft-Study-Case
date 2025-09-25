@@ -15,6 +15,7 @@ import com.example.nexoftstudycase.ui.components.ContactsHeader
 import com.example.nexoftstudycase.ui.components.NoContacts
 import com.example.nexoftstudycase.ui.theme.AppColors
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.nexoftstudycase.ui.components.GroupedContactList
 import com.example.nexoftstudycase.ui.components.SearchInput
 import com.example.nexoftstudycase.ui.modals.NewContactModal
 import com.example.nexoftstudycase.ui.viewmodel.ContactsViewModel
@@ -63,6 +64,11 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel()) {
             searchQuery = searchQuery,
             onSearchQueryChange = { newQuery -> searchQuery = newQuery }
         )
+
+        if(users.isNotEmpty()){
+            GroupedContactList(users)
+        }
+
         if(!isLoading && users.isEmpty()){
             NoContacts { createNewContactOnPress() }
         }
