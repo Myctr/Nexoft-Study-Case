@@ -24,7 +24,6 @@ class ContactsViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = RetrofitInstance.api.getAll()
-                setSuccess(true)
                 _users.value = response.data.users
             } catch (e: Exception) {
                 setErrorMessage(e.message)

@@ -23,7 +23,7 @@ import com.example.nexoftstudycase.ui.viewmodel.ContactsViewModel
 @SuppressLint("ConfigurationScreenWidthHeight")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ContactsScreen(viewModel: ContactsViewModel = viewModel()) {
+fun ContactsScreen(viewModel: ContactsViewModel = viewModel(),onDone : () -> Unit) {
     var searchQuery by remember { mutableStateOf("") }
     val users by viewModel.users.collectAsState()
     val isSuccess by viewModel.isSuccess.collectAsState()
@@ -37,9 +37,11 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel()) {
     val screenHeight = configuration.screenHeightDp.dp
     val sheetHeight = screenHeight * 0.9f
 
+    Log.d("isSuccess",isSuccess.toString())
     if(isSuccess){
         isSheetOpen = false
         viewModel.setSuccess(false)
+        onDone()
     }
 
     fun createNewContactOnPress() {
@@ -66,7 +68,7 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel()) {
         )
 
         if(users.isNotEmpty()){
-            GroupedContactList(users)
+            GroupedContactList(searchQuery,users)
         }
 
         if(!isLoading && users.isEmpty()){

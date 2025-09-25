@@ -8,6 +8,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.nexoftstudycase.ui.screens.ContactsScreen
+import com.example.nexoftstudycase.ui.screens.DoneScreen
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,7 +21,12 @@ class MainActivity : ComponentActivity() {
                 startDestination = "contacts"
             ) {
                 composable("contacts") {
-                    ContactsScreen()
+                    ContactsScreen(
+                        onDone = { navController.navigate("done") }
+                    )
+                }
+                composable("done") {
+                    DoneScreen(onGoBack = { navController.popBackStack() })
                 }
             }
         }
