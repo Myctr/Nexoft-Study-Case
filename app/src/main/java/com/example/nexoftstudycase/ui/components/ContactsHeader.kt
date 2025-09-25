@@ -20,7 +20,7 @@ import com.example.nexoftstudycase.ui.theme.AppColors
 import com.example.nexoftstudycase.ui.theme.AppTextStyles
 
 @Composable
-fun ContactsHeader (){
+fun ContactsHeader (createNewContact: () -> Unit){
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -33,7 +33,7 @@ fun ContactsHeader (){
             style = AppTextStyles.HeadlineExtraBold
         )
         IconButton(
-            onClick = { /* TODO: Yeni kontak ekleme işlemi */ },
+            onClick = { createNewContact() },
             modifier = Modifier
                 .background(
                     color = AppColors.BluePrimary,
