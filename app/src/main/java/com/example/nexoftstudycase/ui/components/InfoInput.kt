@@ -21,17 +21,22 @@ import com.example.nexoftstudycase.ui.theme.AppColors
 @Composable
 fun InfoInput(
     value: String,
-    onValueChange: (String) -> Unit,
+    onValueChange: ((String) -> Unit)? = null,
     placeholder: String = "",
-    modifier: Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
-    val borderColor = if (isFocused) Color.Black else AppColors.Gray200
-    val textColor = AppColors.Gray900
+    val borderColor = when {
+        !enabled -> AppColors.Gray100
+        isFocused -> AppColors.Gray950
+        else -> AppColors.Gray200
+    }
+    val textColor = AppColors.Gray950
     val placeholderColor = AppColors.Gray400
 
-    Box(modifier){
+    Box(modifier) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -40,7 +45,8 @@ fun InfoInput(
         ) {
             BasicTextField(
                 value = value,
-                onValueChange = onValueChange,
+                onValueChange = { onValueChange?.invoke(it) ?: Unit },
+                enabled = enabled,
                 singleLine = true,
                 maxLines = 1,
                 textStyle = AppTextStyles.TitleMediumSemiBold.copy(
@@ -48,7 +54,8 @@ fun InfoInput(
                 ),
                 cursorBrush = SolidColor(Color.Black),
                 modifier = Modifier
-                    .fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp)
                     .onFocusChanged { focusState ->
                         isFocused = focusState.isFocused
                     },

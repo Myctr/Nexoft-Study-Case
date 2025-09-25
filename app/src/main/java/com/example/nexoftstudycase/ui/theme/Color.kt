@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.Color
 object AppColors {
     val Success = Color(0xFF12B76A)
 
-    val Red_Delete = Color(0xFF12B76A)
+    val Red_Delete = Color(0xFFFF0000)
 
     val Blue50 = Color(0xFF12B76A)
     val Blue500 = Color(0xFF6d6d6d)
