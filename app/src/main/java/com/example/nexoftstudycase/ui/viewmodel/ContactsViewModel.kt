@@ -13,7 +13,7 @@ class ContactsViewModel : ViewModel() {
     private val _users = MutableStateFlow<List<User>>(emptyList())
     private val _isSuccess = MutableStateFlow(false)
     private  val _errorMessage = MutableStateFlow("")
-    private  val _isLoading = MutableStateFlow(false)
+    private  val _isLoading = MutableStateFlow(true)
     val users: StateFlow<List<User>> get() = _users
     val isSuccess: StateFlow<Boolean> get() = _isSuccess
     val errorMessage: StateFlow<String> get() = _errorMessage
@@ -29,9 +29,11 @@ class ContactsViewModel : ViewModel() {
             } catch (e: Exception) {
                 setErrorMessage(e.message)
                 _users.value = emptyList()
+            }finally {
+                setLoading(false)
             }
         }
-        setLoading(false)
+
     }
     fun createNew(firstName:String,lastName:String,phoneNumber:String) {
         setLoading(true)
@@ -47,10 +49,12 @@ class ContactsViewModel : ViewModel() {
             } catch (e: Exception) {
                 setErrorMessage(e.message)
                 _users.value = emptyList()
+            }finally {
+                setLoading(false)
             }
 
         }
-        setLoading(false)
+
     }
 
     fun setSuccess(value: Boolean) {
