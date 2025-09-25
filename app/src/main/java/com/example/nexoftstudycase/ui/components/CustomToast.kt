@@ -15,11 +15,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.nexoftstudycase.ui.theme.AppColors
 
 @Composable
-fun SnackBar(message: String, modifier: Modifier = Modifier) {
+fun CustomToast(message: String, modifier: Modifier = Modifier) {
     Box(modifier = modifier) {
         Row(
             modifier = Modifier
@@ -30,15 +31,21 @@ fun SnackBar(message: String, modifier: Modifier = Modifier) {
         ) {
             Icon(
                 imageVector = Icons.Filled.CheckCircle,
-                contentDescription = "Success",
-                tint = AppColors.Success,
+                contentDescription = "",
+                tint = AppColors.Green.Success,
                 modifier = Modifier.size(24.dp)
             )
             Text(
                 text = message,
-                color = AppColors.Success,
+                color = AppColors.Green.Success,
                 modifier = Modifier.padding(start = 8.dp)
             )
         }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun CustomToastPreview() {
+    CustomToast(message = "Success Message")
 }

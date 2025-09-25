@@ -1,4 +1,4 @@
-package com.example.nexoftstudycase.ui.viewmodel
+package com.example.nexoftstudycase.ui.screens.contacts
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
@@ -11,9 +11,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 class ContactsViewModel : ViewModel() {
-
-
-
     private val _users = MutableStateFlow<List<User>>(emptyList())
     private val _successAction = MutableStateFlow(SuccessActions.NONE)
     private  val _errorMessage = MutableStateFlow("")
@@ -50,7 +47,6 @@ class ContactsViewModel : ViewModel() {
                     profileImageUrl = ""
                 )
                 val response = RetrofitInstance.api.createNew(user)
-                Log.d("createNew", "Kullanıcı oluşturuldu: $response")
                 if(response.success){
                     setSuccess(SuccessActions.ADD)
                     getAll()

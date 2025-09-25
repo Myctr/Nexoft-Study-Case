@@ -27,34 +27,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
+import com.example.nexoftstudycase.R
 import com.example.nexoftstudycase.ui.theme.AppColors
-
-@Composable
-private fun CustomDropdownMenuItem(
-    text: String,
-    color: Color = AppColors.Gray900,
-    onClick: () -> Unit,
-
-) {
-    Row (
-        Modifier
-            .fillMaxWidth()
-            .width(165.dp)
-            .padding(vertical = 11.dp)
-            .clickable { onClick() }
-    ) {
-        Text(text = text, color = color)
-
-    }
-}
 
 @Composable
 fun ContactDetailHeader(
     onEdit: () -> Unit = {},
     onDelete: () -> Unit = {},
-    dividerColor: Color = AppColors.Gray100,
+    dividerColor: Color = AppColors.Gray.Gray100,
     dividerThickness: Dp = 1.dp
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -68,7 +52,7 @@ fun ContactDetailHeader(
                 Icon(
                     Icons.Filled.MoreVert,
                     contentDescription = "Settings",
-                    tint = AppColors.Gray900,
+                    tint = AppColors.Gray.Gray900,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -82,7 +66,7 @@ fun ContactDetailHeader(
                         shape = RoundedCornerShape(8.dp)
                     )
             ) {
-                Row (
+                Row(
                     Modifier
                         .fillMaxWidth()
                         .width(165.dp)
@@ -91,11 +75,14 @@ fun ContactDetailHeader(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(text = "Edit", color = AppColors.Gray900)
+                    Text(
+                        text = stringResource(R.string.edit),
+                        color = AppColors.Gray.Gray900
+                    )
                     Icon(
                         Icons.Outlined.Edit,
-                        contentDescription = "Edit",
-                        tint = AppColors.Gray900,
+                        contentDescription = "",
+                        tint = AppColors.Gray.Gray900,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -104,7 +91,7 @@ fun ContactDetailHeader(
                     color = dividerColor,
                     thickness = dividerThickness
                 )
-                Row (
+                Row(
                     Modifier
                         .fillMaxWidth()
                         .width(165.dp)
@@ -113,11 +100,14 @@ fun ContactDetailHeader(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(text = "Delete", color = AppColors.Red_Delete)
+                    Text(
+                        text = stringResource(R.string.delete),
+                        color = AppColors.Red.Red_Delete
+                    )
                     Icon(
                         Icons.Outlined.Delete,
                         contentDescription = "Delete",
-                        tint = AppColors.Red_Delete,
+                        tint = AppColors.Red.Red_Delete,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -125,4 +115,11 @@ fun ContactDetailHeader(
             }
         }
     }
+}
+
+
+@Preview(showBackground = true)
+@Composable
+private fun ContactDetailHeaderPreview() {
+    ContactDetailHeader(onEdit = {}, onDelete = {})
 }

@@ -1,35 +1,32 @@
-package com.example.nexoftstudycase.ui.screens
+package com.example.nexoftstudycase.ui.screens.contacts
 
 import android.annotation.SuppressLint
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.ModalBottomSheetDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.nexoftstudycase.ui.components.ContactsHeader
 import com.example.nexoftstudycase.ui.components.NoContacts
 import com.example.nexoftstudycase.ui.theme.AppColors
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.nexoftstudycase.R
 import com.example.nexoftstudycase.data.model.SuccessActions
 import com.example.nexoftstudycase.data.model.User
-import com.example.nexoftstudycase.ui.components.CustomDragHandler
+import com.example.nexoftstudycase.ui.components.CustomToast
 import com.example.nexoftstudycase.ui.components.GroupedContactList
 import com.example.nexoftstudycase.ui.components.SearchInput
-import com.example.nexoftstudycase.ui.components.SnackBar
-import com.example.nexoftstudycase.ui.modals.ContactDetailModal
-import com.example.nexoftstudycase.ui.modals.DeleteConfirmationModal
-import com.example.nexoftstudycase.ui.modals.EditContactModal
-import com.example.nexoftstudycase.ui.modals.NewContactModal
-import com.example.nexoftstudycase.ui.viewmodel.ContactsViewModel
+import com.example.nexoftstudycase.ui.components.modals.ModalBase
+import com.example.nexoftstudycase.ui.components.modals.ContactDetailModal
+import com.example.nexoftstudycase.ui.components.modals.DeleteConfirmationModal
+import com.example.nexoftstudycase.ui.components.modals.EditContactModal
+import com.example.nexoftstudycase.ui.components.modals.NewContactModal
 import kotlinx.coroutines.delay
 
 
@@ -58,6 +55,8 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel(), onDone: () -> Uni
     val screenHeight = configuration.screenHeightDp.dp
     val sheetHeight = screenHeight * 0.9f
     val smallSheetHeight = screenHeight * 0.25f
+    val userIsUpdated = stringResource(R.string.user_is_updated)
+    val userIsDeleted = stringResource(R.string.user_is_deleted)
 
 
     fun saveContact(firstName: String, lastName: String, phoneNumber: String) {
@@ -65,7 +64,6 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel(), onDone: () -> Uni
     }
 
     fun editContact(user: User) {
-        Log.d("EditContact", user.toString())
         if (user.id !== null) {
             viewModel.updateUser(user)
         }
@@ -80,7 +78,6 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel(), onDone: () -> Uni
 
 
     fun contactOnPress(user: User) {
-        Log.d("ContactOnPress", user.toString())
         selectedContact = user
         isContactDetailSheetOpen = true
     }
@@ -115,13 +112,13 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel(), onDone: () -> Uni
             SuccessActions.EDIT -> {
                 isEditContactSheetOpen = false
                 viewModel.setSuccess(SuccessActions.NONE)
-                snackbarMessage = "User is updated!"
+                snackbarMessage = userIsUpdated
             }
 
             SuccessActions.DELETE -> {
                 isDeleteContactSheetOpen = false
                 viewModel.setSuccess(SuccessActions.NONE)
-                snackbarMessage = "User is deleted!"
+                snackbarMessage = userIsDeleted
             }
 
             else -> {}
@@ -136,7 +133,7 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel(), onDone: () -> Uni
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(color = AppColors.Gray50)
+            .background(color = AppColors.Gray.Gray50)
     ) {
         Column(
             modifier = Modifier
@@ -158,9 +155,9 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel(), onDone: () -> Uni
             }
         }
 
-        if (snackbarMessage != null) {
-            SnackBar(
-                message = snackbarMessage!!,
+        snackbarMessage?.let {
+            CustomToast(
+                message = it,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(bottom = 32.dp)
@@ -168,16 +165,13 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel(), onDone: () -> Uni
         }
 
         if (isContactDetailSheetOpen) {
-            ModalBottomSheet(
-                onDismissRequest = { isContactDetailSheetOpen = false },
+            ModalBase(
                 sheetState = sheetState,
-                dragHandle = null
-            ) {
-                Box(
-                    modifier = Modifier
-                        .height(sheetHeight)
-                        .fillMaxWidth()
-                ) {
+                modifier = Modifier
+                    .height(sheetHeight)
+                    .fillMaxWidth(),
+                onDismissRequest = { isContactDetailSheetOpen = false },
+                content = {
                     ContactDetailModal(
                         user = selectedContact,
                         editContactOnPress = {
@@ -188,61 +182,53 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel(), onDone: () -> Uni
                         }
                     )
                 }
-            }
+
+            )
         }
         if (isAddContactSheetOpen) {
-            ModalBottomSheet(
-                onDismissRequest = { isAddContactSheetOpen = false },
+            ModalBase(
                 sheetState = sheetState,
-                dragHandle = null
-            ) {
-                Box(
-                    modifier = Modifier
-                        .height(sheetHeight)
-                        .fillMaxWidth()
-                ) {
+                modifier = Modifier
+                    .height(sheetHeight)
+                    .fillMaxWidth(),
+                onDismissRequest = { isAddContactSheetOpen = false },
+                content = {
                     NewContactModal(
                         onBack = { isAddContactSheetOpen = false },
                         onDone = ::saveContact
                     )
                 }
-            }
+
+            )
         }
         if (isEditContactSheetOpen) {
-            ModalBottomSheet(
-                onDismissRequest = { isEditContactSheetOpen = false },
+            ModalBase(
                 sheetState = sheetState,
-                dragHandle = null
-            ) {
-                Box(
-                    modifier = Modifier
-                        .height(sheetHeight)
-                        .fillMaxWidth()
-                ) {
-                    EditContactModal(
-                        onBack = { isEditContactSheetOpen = false },
-                        user = selectedContact!!,
-                        onDone = ::editContact,
-                    )
+                modifier = Modifier
+                    .height(sheetHeight)
+                    .fillMaxWidth(),
+                onDismissRequest = { isEditContactSheetOpen = false },
+                content = {
+                    selectedContact?.let {
+                        EditContactModal(
+                            onBack = { isEditContactSheetOpen = false },
+                            user = it,
+                            onDone = ::editContact,
+                        )
+                    }
                 }
-            }
+
+            )
+
         }
         if (isDeleteContactSheetOpen) {
-            ModalBottomSheet(
-                onDismissRequest = { isDeleteContactSheetOpen = false },
+            ModalBase(
                 sheetState = sheetState,
-                dragHandle = {
-                    CustomDragHandler()
-                }
-
-
-            ) {
-                Box(
-                    modifier = Modifier
-                        .height(smallSheetHeight)
-                        .fillMaxWidth()
-
-                ) {
+                modifier = Modifier
+                    .height(smallSheetHeight)
+                    .fillMaxWidth(),
+                onDismissRequest = { isDeleteContactSheetOpen = false },
+                content = {
                     DeleteConfirmationModal(
                         onNoClick = {
                             isDeleteContactSheetOpen = false
@@ -252,9 +238,16 @@ fun ContactsScreen(viewModel: ContactsViewModel = viewModel(), onDone: () -> Uni
                         }
                     )
                 }
-            }
+
+            )
+
         }
 
     }
+}
 
+@Preview
+@Composable
+private fun ContactScreenPreview(modifier: Modifier = Modifier) {
+    ContactsScreen(onDone = {})
 }
